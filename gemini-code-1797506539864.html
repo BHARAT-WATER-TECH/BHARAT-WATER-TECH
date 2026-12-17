@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BHARAT WATER TECH — Digital Catalogue</title>
+  <meta property="og:title" content="BHARAT WATER TECH — Digital Catalogue" />
+  <meta property="og:description" content="AquaFresh, Aroma, Genius, Omega Pro+, Aqua Grand, i8, Organic Curve, Swift, Star X & Spare Parts Available. Customisation Available | Price on Query. Owner: BHARAT | +91 9780402929" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f2f7fc;
+      --surface: #ffffff;
+      --surface-soft: #edf5fd;
+      --ink: #09172a;
+      --muted: #4f657c;
+      --primary: #0066cc;
+      --primary-dark: #004794;
+      --teal: #009688;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --border: #d9e7f5;
+      --shadow: 0 12px 30px rgba(9, 23, 42, 0.08);
+      --shadow-hover: 0 18px 38px rgba(0, 102, 204, 0.14);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(0, 150, 136, 0.12), transparent 38%),
+        radial-gradient(circle at 92% 6%, rgba(0, 102, 204, 0.14), transparent 40%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 96px;
+    }
+
+    h1, h2, h3, .brand-name {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .top-bar {
+      background: linear-gradient(90deg, #07182e 0%, #004794 55%, #007d8a 100%);
+      color: #fff;
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px 20px;
+      text-align: center;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    .hero {
+      max-width: 1180px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    .hero-box {
+      background: linear-gradient(135deg, #071930 0%, #093768 55%, #007b88 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-box::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14), transparent 70%);
+      right: -80px;
+      top: -80px;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .brand-name {
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: 0.4px;
+    }
+
+    .hero-desc {
+      max-width: 650px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 8px;
+      font-size: 0.98rem;
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 16px;
+      padding: 14px 18px;
+      min-width: 235px;
+    }
+
+    .contact-card .small-lbl {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #a3e9ff;
+      font-weight: 700;
+    }
+
+    .contact-card .owner-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .contact-card .phone-a {
+      display: inline-block;
+      margin-top: 4px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-decoration: none;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.32);
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-dark);
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .btn-white:hover {
+      background: #eaf4ff;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 8px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 14px rgba(0, 102, 204, 0.24);
+    }
+
+    .search-box {
+      flex: 1 1 220px;
+      max-width: 300px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      background: #fafdff;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12);
+    }
+
+    .sec-head {
+      margin: 34px 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .sec-head h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+    }
+
+    .sec-head p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .img-box {
+      position: relative;
+      background: linear-gradient(180deg, #f8fbff 0%, #e9f3fc 100%);
+      height: 245px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .img-fallback {
+      width: 100%;
+      height: 100%;
+      border: 2px dashed #9ec2e6;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      background: #f4f9ff;
+    }
+
+    .badges {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
+
+    .b-custom {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+
+    .b-query {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid #fde68a;
+    }
+
+    .b-spare {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .cat-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--primary);
+    }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 6px;
+    }
+
+    .specs {
+      list-style: none;
+      margin-top: 10px;
+      display: grid;
+      gap: 4px;
+      font-size: 0.83rem;
+      color: #21354b;
+    }
+
+    .specs li::before {
+      content: "✓ ";
+      color: var(--teal);
+      font-weight: 800;
+    }
+
+    .price-box {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px dashed #b7d6f5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .price-box strong {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .price-box .tag-note {
+      color: #0f766e;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .card-actions {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-add {
+      background: linear-gradient(135deg, var(--primary) 0%, #0284c7 100%);
+      color: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: opacity 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-add:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .btn-wa-card {
+      background: #ecfdf5;
+      color: #15803d;
+      border: 1px solid #86efac;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.83rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.18s ease;
+    }
+
+    .btn-wa-card:hover {
+      background: #dcfce7;
+    }
+
+    .order-section {
+      margin-top: 44px;
+      background: var(--surface);
+      border: 2px solid #93c5fd;
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .order-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .order-head h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12);
+    }
+
+    .cart-box {
+      margin-top: 20px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .cart-box h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .cart-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .qty-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qty-num {
+      width: 56px;
+      text-align: center;
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .del-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .submit-bar {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #09172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 32px auto 0;
+      padding: 0 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 520px) {
+      .card-actions {
+        grid-template-columns: 1fr;
+      }
+      .hero-box {
+        padding: 22px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span><strong>BHARAT WATER TECH</strong></span>
+    <span class="pill">Customisation Available</span>
+    <span class="pill">Price on Query</span>
+    <span>Owner: <strong>BHARAT</strong> | Call / WhatsApp: <strong>+91 9780402929</strong></span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-box">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">✦ Official Digital Product & Spare Parts Catalogue</div>
+          <h1 class="brand-name">BHARAT WATER TECH</h1>
+          <p class="hero-desc">
+            AquaFresh, Aroma, Genius, Omega Pro+, Aqua Grand, i8, Organic Curve, Swift, Star X & Spare Parts Available.
+            Customisation available • Price on Query • Direct order & WhatsApp inquiry to Bharat.
+          </p>
+        </div>
+        <div class="contact-card">
+          <div class="small-lbl">Owner & Direct Contact</div>
+          <div class="owner-name">BHARAT</div>
+          <a class="phone-a" href="tel:+919780402929">📞 9780402929</a>
+        </div>
+      </div>
+
+      <div class="hero-btns">
+        <a href="#order-builder" class="btn btn-white">🛒 Order & Quantity Box</a>
+        <a href="https://wa.me/919780402929?text=Hello%20Bharat%20Water%20Tech%20(Bharat)%2C%20I%20checked%20your%20catalogue%20and%20want%20to%20enquire." target="_blank" rel="noopener" class="btn btn-wa">
+          💬 WhatsApp Bharat (9780402929)
+        </a>
+        <button type="button" onclick="shareCatalogue()" class="btn btn-ghost">
+          🔗 Share Catalogue Link
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="filter-bar">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" onclick="setFilter('all', this)">All Items</button>
+        <button class="tab-btn" onclick="setFilter('purifier', this)">Water Purifiers</button>
+        <button class="tab-btn" onclick="setFilter('spare', this)">Spare Parts</button>
+      </div>
+      <input id="searchInput" type="search" class="search-box" placeholder="Search AquaFresh, Aroma, Star X, spares..." oninput="renderAll()" />
+    </div>
+
+    <div class="sec-head" id="purifiers-header">
+      <div>
+        <h2>Water Purifier Models</h2>
+        <p>Customisation available • <strong>Price on Query</strong></p>
+      </div>
+    </div>
+    <div class="grid" id="purifiers-list"></div>
+
+    <div class="sec-head" id="spares-header">
+      <div>
+        <h2>Spare Parts</h2>
+        <p>Spare parts available — <strong>Price on Query</strong></p>
+      </div>
+    </div>
+    <div class="grid" id="spares-list"></div>
+
+    <section class="order-section" id="order-builder">
+      <div class="order-head">
+        <div>
+          <h2>Customer Order & Quantity Builder</h2>
+          <p style="color: var(--muted); font-size: 0.92rem;">
+            Add items, enter your quantity & details, and send directly to <strong>BHARAT (9780402929)</strong>.
+          </p>
+        </div>
+        <span class="badge b-query" style="font-size: 0.8rem; padding: 6px 12px;">Price on Query • Customisation Available</span>
+      </div>
+
+      <form id="orderForm" onsubmit="sendOrderWhatsApp(event)">
+        <div class="form-grid">
+          <div class="field">
+            <label for="custName">Customer Name *</label>
+            <input id="custName" type="text" required placeholder="Enter your name" />
+          </div>
+          <div class="field">
+            <label for="custPhone">Phone / WhatsApp Number *</label>
+            <input id="custPhone" type="tel" required placeholder="Enter your mobile number" />
+          </div>
+          <div class="field">
+            <label for="custAddress">City / Delivery Address *</label>
+            <input id="custAddress" type="text" required placeholder="Enter city, area or address" />
+          </div>
+          <div class="field">
+            <label for="quickSelect">Select Model / Spare Parts & Quantity</label>
+            <div style="display: flex; gap: 8px;">
+              <select id="quickSelect" style="flex: 1;"></select>
+              <input id="quickQty" type="number" min="1" value="1" style="width: 74px; text-align: center;" aria-label="Quantity" />
+              <button type="button" onclick="quickAdd()" class="btn btn-white" style="border: 1px solid var(--border); padding: 0 14px;">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cart-box">
+          <h3>Selected Items & Quantities</h3>
+          <div id="cartContainer"></div>
+        </div>
+
+        <div class="field" style="margin-top: 16px;">
+          <label for="custNotes">Customisation / Order Details (Optional)</label>
+          <textarea id="custNotes" rows="3" placeholder="Mention customisation needs, spare parts requirements, or bulk quantity details..."></textarea>
+        </div>
+
+        <div class="submit-bar">
+          <button type="submit" class="btn btn-wa">
+            📲 Send Order on WhatsApp (9780402929)
+          </button>
+          <button type="button" onclick="copyOrder()" class="btn btn-white" style="border: 1px solid var(--border);">
+            📋 Copy Order Summary
+          </button>
+          <button type="button" onclick="resetCart()" class="btn" style="background: #f1f5f9; color: #334155;">
+            Clear Items
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <strong>BHARAT WATER TECH</strong> • Owner: <strong>BHARAT</strong> • Contact: <strong>9780402929</strong><br />
+    Customisation Available • Spare Parts Available • Price on Query
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const BUSINESS_NAME = "BHARAT WATER TECH";
+    const OWNER_NAME = "BHARAT";
+    const WA_NUMBER = "919780402929";
+    const SPARE_PARTS_IMAGE = "image_8a5ec1.jpg";
+
+    const ITEMS = [
+      {
+        id: "aquafresh",
+        category: "purifier",
+        catLabel: "Water Purifier",
+        name: "AquaFresh",
+        img: "image_8a6e7b.jpg",
+        badge: "Customisation Available",
+        desc: "Reliable RO purification model with customisation available and price on query.",
+        specs: ["Customisation Available", "Price on Query", "Direct Order & WA Support"]
+      },
+      {
+        id: "aroma",
+        category: "purifier",
+        catLabel: "Water Purifier",
+        name: "Aroma",
+        img: "WhatsApp Image 2026-11-23 at 9.45.06 PM.jpg",
+        badge: "Customisation Available",
+        desc: "Modern design cabinet with smart display styling, customisation available, and price on query.",
+        specs: ["Customisation Available", "Price on Query", "Direct Order & WA Support"]
+      },
+      {
+        id: "genius",
+        category: "purifier",
+        catLabel: "Water Purifier",
+        name: "Genius",
+        img: "WhatsApp Image 2026-11-23 at 9.45.07 PM.png",
+        badge: "Customisation Available",
+        desc: "Compact contemporary purifier design with customisation available and price on query.",
+        specs: ["Customisation Available", "Price on Query", "Direct Order & WA Support"]
+      },
+      {
+        id: "omega-pro-plus",
+        category: "purifier",
+        catLabel: "Water Purifier",
+        name: "Omega Pro+",
+        img: "WhatsApp Image 2026-11-23 at 9.45.07 PM (1).jpg",
+        badge: "Customisation Available",
+        desc: "Multi-stage purification edition with customisation available and price on query.",
+        specs: ["Customisation Available", "Price on Query", "Direct Order & WA Support"]
+      },
+      {
+        id: "aqua-grand",
+        category: "purifier",
+        catLabel: "Water Purifier",
+        name: "Aqua Grand",
+        img: "image_8a5efe.jpg",
+        badge: "Customisation Available",
+        desc: "Clean white cabinet water purifier with customisation available and price on query.",
+        specs: ["Customisation Available", "Price on Query", "Direct Order & WA Support"]
+      },
+      {
+        id: "i8",
+        category: "purifier",
+        catLabel: "Water Purifier",
+        name: "i8",
+        img: "image_8a5f1c.png",
+        badge: "Customisation Available",
+        desc: "Digital display purifier model with customisation available and price on query.",
+        specs: ["Customisation Available", "Price on Query", "Direct Order & WA Support"]
+      },
+      {
+        id: "organic-curve",
+        category: "purifier",
+        catLabel: "Water Purifier",
+        name: "Organic Curve",
+        img: "image_8a6e9b.png",
+        badge: "Customisation Available",
+        desc: "Curved white series purifier with customisation available and price on query.",
+        specs: ["Customisation Available", "Price on Query", "Direct Order & WA Support"]
+      },
+      {
+        id: "swift",
+        category: "purifier",
+        catLabel: "Water Purifier",
+        name: "Swift",
+        img: "image_8a6ea3.jpg",
+        badge: "Customisation Available",
+        desc: "Transparent-top purifier series with customisation available and price on query.",
+        specs: ["Customisation Available", "Price on Query", "Direct Order & WA Support"]
+      },
+      {
+        id: "star-x",
+        category: "purifier",
+        catLabel: "Water Purifier",
+        name: "Star X",
+        img: "image_8a5f13.jpg",
+        badge: "Customisation Available",
+        desc: "Multi-stage RO purifier model with customisation available and price on query.",
+        specs: ["Customisation Available", "Price on Query", "Direct Order & WA Support"]
+      },
+      {
+        id: "spare-parts-available",
+        category: "spare",
+        catLabel: "Spare Parts",
+        name: "Spare Parts Available",
+        img: SPARE_PARTS_IMAGE,
+        badge: "Spare Parts Available",
+        desc: "Spare parts available — Price on Query.",
+        specs: ["Spare parts available", "Price on Query"]
+      }
+    ];
+
+    // Fix Star X image filename to match WhatsApp Image 2026-11-23 at 9.45.13 PM.jpg
+    ITEMS.find(i => i.id === "star-x").img = "WhatsApp Image 2026-11-23 at 9.45.13 PM.jpg";
+
+    let currentFilter = "all";
+    let cart = [
+      { itemId: "aquafresh", qty: 1 }
+    ];
+
+    function notify(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderAll();
+    }
+
+    function waItemUrl(item) {
+      const msg = encodeURIComponent(
+        `Hello ${OWNER_NAME} (${BUSINESS_NAME}), I saw *${item.name}* (${item.catLabel}) in your catalogue.\nPrice on Query\nPlease share details.`
+      );
+      return `https://wa.me/${WA_NUMBER}?text=${msg}`;
+    }
+
+    function renderCard(item) {
+      const badgeClass = item.category === "spare" ? "b-spare" : "b-custom";
+      const rightNote = item.category === "spare" ? "Spare parts available" : "Customisation Available";
+
+      return `
+        <article class="card">
+          <div class="img-box">
+            <div class="badges">
+              <span class="badge ${badgeClass}">${item.badge}</span>
+              <span class="badge b-query">Price on Query</span>
+            </div>
+            <img
+              src="${item.img}"
+              alt="${item.name}"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="img-fallback" style="display:none;">
+              <strong>${item.name}</strong>
+              <span>Image file: <code>${item.img}</code></span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="cat-label">${item.catLabel}</div>
+            <h3 class="card-title">${item.name}</h3>
+            <p class="card-desc">${item.desc}</p>
+            <ul class="specs">
+              ${item.specs.map(s => `<li>${s}</li>`).join("")}
+            </ul>
+            <div class="price-box">
+              <div><strong>Price on Query</strong></div>
+              <span class="tag-note">${rightNote}</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-add" onclick="addAndScroll('${item.id}')">
+                + Order / Add Qty
+              </button>
+              <a href="${waItemUrl(item)}" target="_blank" rel="noopener" class="btn-wa-card">
+                💬 Query on WA
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAll() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const filtered = ITEMS.filter(item => {
+        const matchCat = currentFilter === "all" || item.category === currentFilter;
+        const text = `${item.name} ${item.catLabel} ${item.desc} ${item.specs.join(" ")}`.toLowerCase();
+        const matchSearch = !q || text.includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const purifiers = filtered.filter(i => i.category === "purifier");
+      const spares = filtered.filter(i => i.category === "spare");
+
+      document.getElementById("purifiers-header").style.display = purifiers.length ? "flex" : "none";
+      document.getElementById("spares-header").style.display = spares.length ? "flex" : "none";
+
+      document.getElementById("purifiers-list").innerHTML = purifiers.map(renderCard).join("");
+      document.getElementById("spares-list").innerHTML = spares.map(renderCard).join("");
+
+      if (!purifiers.length && !spares.length) {
+        document.getElementById("purifiers-header").style.display = "flex";
+        document.getElementById("purifiers-list").innerHTML = `<div style="grid-column:1/-1;background:#fff;padding:24px;border-radius:16px;text-align:center;color:var(--muted);">No matching items found.</div>`;
+      }
+    }
+
+    function initSelect() {
+      const sel = document.getElementById("quickSelect");
+      sel.innerHTML = ITEMS.map(
+        i => `<option value="${i.id}">${i.name} — Price on Query</option>`
+      ).join("");
+    }
+
+    function addItem(itemId, qty = 1) {
+      const safeQty = Math.max(1, parseInt(qty, 10) || 1);
+      const existing = cart.find(c => c.itemId === itemId);
+      if (existing) {
+        existing.qty += safeQty;
+      } else {
+        cart.push({ itemId, qty: safeQty });
+      }
+      renderCart();
+      const found = ITEMS.find(i => i.id === itemId);
+      notify(`Added ${safeQty} × ${found ? found.name : "Item"}`);
+    }
+
+    function addAndScroll(itemId) {
+      addItem(itemId, 1);
+      document.getElementById("order-builder").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function quickAdd() {
+      const id = document.getElementById("quickSelect").value;
+      const qty = document.getElementById("quickQty").value;
+      addItem(id, qty);
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty = Math.max(1, (cart[idx].qty || 1) + delta);
+      renderCart();
+    }
+
+    function setQty(idx, val) {
+      const n = parseInt(val, 10);
+      cart[idx].qty = isNaN(n) || n < 1 ? 1 : n;
+      renderCart();
+    }
+
+    function removeCartItem(idx) {
+      cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function resetCart() {
+      cart = [];
+      renderCart();
+      notify("Cleared selected items");
+    }
+
+    function renderCart() {
+      const box = document.getElementById("cartContainer");
+      if (!cart.length) {
+        box.innerHTML = `<p style="color:var(--muted);font-size:0.9rem;">No items selected yet. Click <strong>"+ Order / Add Qty"</strong> on any item above or use Quick Add.</p>`;
+        return;
+      }
+
+      box.innerHTML = cart.map((entry, idx) => {
+        const item = ITEMS.find(i => i.id === entry.itemId);
+        if (!item) return "";
+        return `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong>
+              <div style="font-size:0.8rem;color:var(--muted);">${item.catLabel} • Price on Query</div>
+            </div>
+            <div class="qty-wrap">
+              <button type="button" class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+              <input type="number" min="1" class="qty-num" value="${entry.qty}" onchange="setQty(${idx}, this.value)" aria-label="Quantity for ${item.name}" />
+              <button type="button" class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+              <button type="button" class="del-btn" onclick="removeCartItem(${idx})">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function buildSummaryText() {
+      const name = document.getElementById("custName").value.trim() || "Not provided";
+      const phone = document.getElementById("custPhone").value.trim() || "Not provided";
+      const addr = document.getElementById("custAddress").value.trim() || "Not provided";
+      const notes = document.getElementById("custNotes").value.trim();
+
+      const lines = [
+        `*ORDER / PRICE QUERY — ${BUSINESS_NAME}*`,
+        `Owner: ${OWNER_NAME} | Contact: ${WA_NUMBER}`,
+        `------------------------------`,
+        `*Customer Details:*`,
+        `• Name: ${name}`,
+        `• Phone: ${phone}`,
+        `• Address/City: ${addr}`,
+        ``,
+        `*Items & Quantities (Price on Query):*`
+      ];
+
+      if (!cart.length) {
+        lines.push(`• General enquiry / Customisation / Spare parts query`);
+      } else {
+        cart.forEach((entry, idx) => {
+          const item = ITEMS.find(i => i.id === entry.itemId);
+          lines.push(`${idx + 1}. ${item ? item.name : entry.itemId} — *Qty: ${entry.qty}* (Price on Query)`);
+        });
+      }
+
+      if (notes) {
+        lines.push(``, `*Customisation / Extra Notes:*`, notes);
+      }
+
+      return lines.join("\n");
+    }
+
+    function sendOrderWhatsApp(e) {
+      e.preventDefault();
+      const text = buildSummaryText();
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
+
+    function copyOrder() {
+      const text = buildSummaryText();
+      navigator.clipboard?.writeText(text).then(() => {
+        notify("Order summary copied!");
+      }).catch(() => {
+        notify("Could not copy automatically.");
+      });
+    }
+
+    function shareCatalogue() {
+      const url = window.location.href;
+      const shareText = `*${BUSINESS_NAME}* Catalogue (Owner: ${OWNER_NAME} | Call/WA: 9780402929) — Customisation Available | Spare Parts Available | Price on Query:\n${url}`;
+      if (navigator.share) {
+        navigator.share({
+          title: `${BUSINESS_NAME} — Catalogue`,
+          text: shareText,
+          url
+        }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(shareText).then(() => {
+          notify("Share link & details copied!");
+        });
+      } else {
+        notify("Copy the URL from your browser bar to share.");
+      }
+    }
+
+    initSelect();
+    renderAll();
+    renderCart();
+  </script>
+</body>
+</html>
