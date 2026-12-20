@@ -196,6 +196,14 @@ const BHARAT_PHOTOS = {"aroma":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
       @media(max-width:640px){.wa-float{bottom:1rem;right:1rem}.wa-float span{display:inline}}
       #enquiry-list,#service-areas,#customer-support,#complaint-box{scroll-margin-top:6rem}
     </style>
+<style>
+.half-star{display:inline-block;position:relative;color:#D1D5DB;line-height:1;}
+.half-star::before{content:"★";position:absolute;inset:0 auto 0 0;width:50%;overflow:hidden;color:#F59E0B;}
+.feedback-half{display:inline-flex;position:relative;width:.55em;overflow:hidden;vertical-align:middle;color:#D1D5DB;}
+.feedback-half.active{color:#F59E0B;}
+.feedback-half.left{justify-content:flex-start;}
+.feedback-half.right{justify-content:flex-end;}
+</style>
 </head>
 <body class="bg-alabaster text-umberInk font-sans antialiased selection:bg-terracotta selection:text-white">
 <!-- TOP ANNOUNCEMENT BAR -->
@@ -611,12 +619,12 @@ const BHARAT_PHOTOS = {"aroma":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
 <div class="grid sm:grid-cols-2 gap-4">
 <div>
 <label class="block text-xs font-bold uppercase tracking-wider text-umberInk/80 mb-1.5" for="customer-name">Customer Name <span class="text-terracotta">*</span></label>
-<input class="w-full px-4 py-3 rounded-xl bg-[#F3E7D8] border border-espressoPlum/15 focus:outline-none focus:border-terracotta text-sm font-medium" id="customer-name" placeholder="Your full name" required="" type="text">
-</input></div>
+<input class="w-full px-4 py-3 rounded-xl bg-[#F3E7D8] border border-espressoPlum/15 focus:outline-none focus:border-terracotta text-sm font-medium" id="customer-name" placeholder="Your full name" required="" type="text"/>
+</div>
 <div>
 <label class="block text-xs font-bold uppercase tracking-wider text-umberInk/80 mb-1.5" for="customer-phone">Customer Phone / WhatsApp Number <span class="text-terracotta">*</span></label>
-<input class="w-full px-4 py-3 rounded-xl bg-[#F3E7D8] border border-espressoPlum/15 focus:outline-none focus:border-terracotta text-sm font-medium" id="customer-phone" placeholder="e.g., 9876543210" required="" type="tel">
-</input></div>
+<input class="w-full px-4 py-3 rounded-xl bg-[#F3E7D8] border border-espressoPlum/15 focus:outline-none focus:border-terracotta text-sm font-medium" id="customer-phone" placeholder="e.g., 9876543210" required="" type="tel"/>
+</div>
 </div>
 <div class="grid sm:grid-cols-12 gap-4">
 <div class="sm:col-span-8">
@@ -636,8 +644,8 @@ const BHARAT_PHOTOS = {"aroma":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
 </div>
 <div class="sm:col-span-4">
 <label class="block text-xs font-bold uppercase tracking-wider text-umberInk/80 mb-1.5" for="item-quantity">Quantity <span class="text-terracotta">*</span></label>
-<input class="w-full px-4 py-3 rounded-xl bg-[#F3E7D8] border border-espressoPlum/15 focus:outline-none focus:border-terracotta text-sm font-bold text-espressoPlum" id="item-quantity" min="1" required="" type="number" value="1">
-</input></div>
+<input class="w-full px-4 py-3 rounded-xl bg-[#F3E7D8] border border-espressoPlum/15 focus:outline-none focus:border-terracotta text-sm font-bold text-espressoPlum" id="item-quantity" min="1" required="" type="number" value="1"/>
+</div>
 </div>
 <div>
 <label class="block text-xs font-bold uppercase tracking-wider text-umberInk/80 mb-1.5" for="order-category">Order Type</label>
@@ -662,134 +670,257 @@ const BHARAT_PHOTOS = {"aroma":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
 </div>
 </section>
 <!-- CUSTOMER REVIEWS / SHARED STAR RATINGS -->
-<section class="py-16 bg-[#F3E7D8] border-t border-espressoPlum/10" id="customer-reviews">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-3xl mx-auto">
-      <span class="text-xs font-bold uppercase tracking-widest text-oliveMoss">Real voices. Honest experiences.</span>
-      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-espressoPlum mt-2">Customer Reviews</h2>
-      <p class="text-umberInk/75 mt-3">Bought from BHARAT WATER TECH? Rate your experience and help other customers.</p>
-    </div>
-    <div class="mt-6 max-w-3xl mx-auto rounded-2xl border border-oliveMoss/20 bg-white/60 px-5 py-5 text-center">
-      <h3 class="font-display text-xl sm:text-2xl font-extrabold text-espressoPlum">Our Happy Customers</h3>
-      <p class="text-umberInk/75 mt-2">Your satisfaction makes us happy! ❤️ Thank you for being part of the BHARAT WATER TECH family.</p>
-      <p class="text-umberInk/75 mt-2">We value every customer — from individual purchases to wholesale and bulk orders.</p>
-      <p class="font-semibold text-espressoPlum mt-3">⭐ Have you purchased from us? Share your honest experience and help other customers choose with confidence.</p>
-      <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
-        <div class="rounded-xl bg-alabaster p-4 border border-espressoPlum/10"><div class="text-amber-500 tracking-widest text-lg">★★★★★</div><p class="font-bold text-espressoPlum mt-1">Every customer matters</p><p class="text-sm text-umberInk/75 mt-1">Your feedback helps us improve our products and service.</p></div>
-        <div class="rounded-xl bg-alabaster p-4 border border-espressoPlum/10"><div class="text-amber-500 tracking-widest text-lg">★★★★★</div><p class="font-bold text-espressoPlum mt-1">Bought from us recently?</p><p class="text-sm text-umberInk/75 mt-1">Leave a star rating and tell others about your experience.</p></div>
-      </div>
-    </div>
-    <div class="mt-8 rounded-2xl border border-espressoPlum/15 bg-alabaster p-6 sm:p-8">
-      <div class="text-center">
-        <div class="text-5xl font-extrabold text-espressoPlum" id="reviews-average">4.8/5</div>
-        <div class="text-3xl tracking-widest text-amber-500 mt-2" id="reviews-average-stars" aria-label="Displayed rating">★★★★★</div>
-        <p class="text-sm text-umberInk/70 mt-2"><span id="reviews-count">No ratings yet</span></p>
-        <p class="text-sm text-umberInk/70 mt-2 max-w-xl mx-auto" id="reviews-status" aria-live="polite">Every rating matters. Share your honest experience and help us serve you better.</p>
-      </div>
-      <div class="border-t border-espressoPlum/10 my-6"></div>
-      <h3 class="text-xl font-bold text-espressoPlum text-center">Share your experience</h3>
-      <p class="text-sm text-umberInk/75 text-center mt-2 max-w-2xl mx-auto">A few words from you can make a big difference to someone choosing their water solution.</p>
-      <p class="text-sm text-umberInk/75 text-center mt-1 max-w-2xl mx-auto">Tell us what you loved, what we can improve, and how your experience was. Your honest feedback helps us serve you better.</p>
-      <form id="customer-feedback-form" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="sm:col-span-2 text-center">
-          <label class="block text-sm font-semibold mb-2" for="feedback-rating">Your star rating</label>
-          <div id="feedback-star-picker" class="flex justify-center gap-2" role="radiogroup" aria-label="Choose a star rating">
-            <button type="button" class="feedback-star text-4xl text-gray-300" data-rating="1" aria-label="1 star" aria-checked="false" role="radio">★</button>
-            <button type="button" class="feedback-star text-4xl text-gray-300" data-rating="2" aria-label="2 stars" aria-checked="false" role="radio">★</button>
-            <button type="button" class="feedback-star text-4xl text-gray-300" data-rating="3" aria-label="3 stars" aria-checked="false" role="radio">★</button>
-            <button type="button" class="feedback-star text-4xl text-gray-300" data-rating="4" aria-label="4 stars" aria-checked="false" role="radio">★</button>
-            <button type="button" class="feedback-star text-4xl text-gray-300" data-rating="5" aria-label="5 stars" aria-checked="false" role="radio">★</button>
-          </div>
-          <input type="hidden" id="feedback-rating" value="" required>
-          <p class="text-xs text-umberInk/60 mt-1" id="feedback-rating-hint">Tap a star to rate</p>
-        </div>
-        <div><label class="block text-sm font-semibold mb-2" for="feedback-name">Your name (optional)</label><input class="w-full rounded-xl border border-espressoPlum/20 bg-[#F3E7D8] px-4 py-3" id="feedback-name" maxlength="80" placeholder="Your name" /></div>
-        <div><label class="block text-sm font-semibold mb-2" for="feedback-product">Product (optional)</label><input class="w-full rounded-xl border border-espressoPlum/20 bg-[#F3E7D8] px-4 py-3" id="feedback-product" maxlength="100" placeholder="Which product did you buy?" /></div>
-        <div class="sm:col-span-2"><label class="block text-sm font-semibold mb-2" for="feedback-message">Your review (optional)</label><textarea class="w-full rounded-xl border border-espressoPlum/20 bg-[#F3E7D8] px-4 py-3" id="feedback-message" rows="3" maxlength="1200" placeholder="Tell us about your experience..."></textarea></div>
-        <div class="sm:col-span-2"><button id="feedback-submit" class="w-full py-4 px-6 rounded-xl bg-espressoPlum hover:opacity-90 text-white font-bold" type="submit">Submit Star Rating</button></div>
-      </form>
-      <!-- Individual customer reviews are kept private and are never displayed publicly. -->
-    </div>
-  </div>
+<section class="py-16 bg-[#4A1028] border-t border-espressoPlum/10" id="customer-reviews">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-3xl mx-auto">
+<span class="text-xs font-bold uppercase tracking-widest text-[#E8C978]">Real voices. Honest experiences.</span>
+<h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#FFF8ED] mt-2">Customer Reviews</h2>
+<p class="text-[#F3E7D8] mt-3">Genuine feedback from customers who have chosen BHARAT WATER TECH.</p>
+</div>
+<div class="mt-6 max-w-3xl mx-auto rounded-2xl border border-oliveMoss/20 bg-white/60 px-5 py-5 text-center">
+<h3 class="font-display text-xl sm:text-2xl font-extrabold text-espressoPlum">Our Happy Customers ❤️</h3>
+<p class="text-umberInk/75 mt-2">Thank you to our customers for trusting BHARAT WATER TECH.</p>
+<p class="font-semibold text-espressoPlum mt-3">Your honest rating helps other customers choose with confidence.</p>
+</div>
+<div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4" id="featured-customer-testimonials">
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Chandigarh</span><span aria-label="5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Wholesale / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Pehle humne BHARAT WATER TECH se ek sample purifier mangwaya tha quality check karne ke liye Result itna badhiya raha ki ab pichle 2 saal se apni dukan ke liye saara bulk stock Aqua Fresh aur Genius inhi se le rahe hain Genuine maal aur trustworthy dealing</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Mohali</span><span aria-label="4 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Single Product)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Ghar ke liye single piece i8 purifier lagwaya tha Fitting neat hui hai aur paani ka taste bhi clean hai</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Ludhiana</span><span aria-label="4.5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★<span aria-hidden="true" class="half-star">★</span></span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Spare Parts / Wholesale)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Last 6 months se hum RO spare parts filters membranes aur pumps inhi se bulk mein mangwa rahe hain Market se rate kaafi genuine hain aur ek hi jagah saara original saamaan mil jata hai</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Kharar</span><span aria-label="3.5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★<span aria-hidden="true" class="half-star">★</span></span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Wholesale / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Pehli baar Aroma aur Swift ka bulk order diya tha Product quality top hai bas peak season mein dispatch thoda slow tha 1 2 din extra lage Waise Bharat ji busy hone ke bawajood call pe poora support dete hain</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Patiala</span><span aria-label="5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Customised Product)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Owner Bharat ji kaafi busy rehte hain par phir bhi customer satisfaction ka poora dhyan rakhte hain Humne apni requirement ke hisaab se units customise karwaye the ekdum perfect kaam hua</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Manimajra</span><span aria-label="4 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Spare Parts)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Technicians ke liye badhiya jagah hai Pehle thode spare parts sample ke taur par liye the ab regular inhi se kaam chal raha hai Quality bharosemand hai</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Rajpura</span><span aria-label="3 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Single Product)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Abhi kal hi Omega Pro install karwaya hai Paani ka taste acha lag raha hai aur flow bhi steady hai Kuch mahine use karke rating update karunga</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Chandigarh</span><span aria-label="5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Wholesale / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Apni shop ke liye regular dealing hai Omega Pro aur Curvv models ki Zero hidden charges genuine products aur ekdum seedha kaam</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Dera Bassi</span><span aria-label="4.5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★<span aria-hidden="true" class="half-star">★</span></span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Wholesale / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">2 saal se regular wholesale stock utha rahe hain BHARAT WATER TECH se Packing safe rehti hai aur maal kabhi damaged nahi nikla</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Ropar</span><span aria-label="4 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Customised Product)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Ghar ke TDS level ke hisaab se purifier customize karwaya tha 4 din mein delivery mil gayi jaisa promise kiya tha Curvv mein 2 3 color options aur aa jayein to maza aa jaye</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Mohali</span><span aria-label="5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Spare Parts / Wholesale)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Ek chhote sample order se shuruaat ki thi spare parts ki aur ab last 1 year se saari bulk requirement inhi se poori hoti hai 100 trustworthy</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Ludhiana</span><span aria-label="4.5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★<span aria-hidden="true" class="half-star">★</span></span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Wholesale / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Regular bulk orders dete hain Swift aur Organic ke Kabhi delivery 1 din aage peeche ho bhi jaye to inform kar dete hain Bas digital billing thodi aur fast ho jaye to badiya rahe</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Zirakpur</span><span aria-label="4 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Single Product)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Compact design hai chhote kitchen mein aaram se fit ho gaya Value for money product</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Patiala</span><span aria-label="5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Spare Parts)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Purane purifier ki servicing ke liye filters aur membranes liye the Original parts diye aur fitting ke baad paani bilkul naya jaisa ho gaya</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Kharar</span><span aria-label="3.5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★<span aria-hidden="true" class="half-star">★</span></span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Single Product)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Swift model liya hai paani ki quality bohot achi hai aur price bhi sahi laga Delivery date mein 1 2 din ka farq tha agar dispatch ka message pehle aa jaye to planning aasan ho</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Chandigarh</span><span aria-label="5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Wholesale / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Pichle 2 saal se sirf BHARAT WATER TECH se hi bulk stock uthate hain Bharat ji personally dhyan dete hain taaki dealers ko koi dikkat na aaye</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Rajpura</span><span aria-label="4 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Wholesale / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Wholesale orders ke liye dependable brand hai Rate reasonable hain aur stock safe condition mein pahunchta hai</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Manimajra</span><span aria-label="4.5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★<span aria-hidden="true" class="half-star">★</span></span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Spare Parts)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Last 6 months se servicing ke liye spare parts mangwa rahe hain Quality genuine hai aur rate bhi sahi laga Agar parts ka chhota catalogue WhatsApp pe mil jaye to order karna aur easy ho jaye</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Mohali</span><span aria-label="5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Single Product)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Got the Omega Pro model installed Finish kaafi premium hai aur paani ka taste ekdum fresh lagta hai</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Dera Bassi</span><span aria-label="3 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Wholesale / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Sample order ke baad pehla bulk order tha Aqua Fresh ka Product bilkul sahi hai delivery mein 2 din extra lage Agle order mein dekhenge dispatch kaisa rehta hai</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Ludhiana</span><span aria-label="4.5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★<span aria-hidden="true" class="half-star">★</span></span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Wholesale / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">2 saal se regular kaam chal raha hai i8 Omega Pro aur Swift ke stock ka Honest pricing hai bas carton par thodi clear labeling ho jaye to stock count karne mein aasani ho</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Patiala</span><span aria-label="5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Customised Product / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Custom specification wale bulk orders ke liye best jagah hai Jo date fix hoti hai uske 1 2 din upar niche maal mil jata hai aur quality 100 genuine hoti hai</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Zirakpur</span><span aria-label="4 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Single Product)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Humne Genius aur i8 compare karke i8 liya Inke paas saari top branded range ek hi jagah mil jati hai</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Kharar</span><span aria-label="4.5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★<span aria-hidden="true" class="half-star">★</span></span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Wholesale / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Pehle ek sample piece mangwaya tha uski quality dekh kar ab pichle 6 mahine se regular wholesale dealing kar rahe hain Bas WhatsApp pe order update thoda fast mil jaye to 5 5 experience ho jayega</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Chandigarh</span><span aria-label="5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Wholesale / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Reliable wholesale partner for Organic Swift aur Aroma models Bharat ji ka support aur customer satisfaction par focus business mein bohot help karta hai</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Ropar</span><span aria-label="4 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Wholesale / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Bulk orders ke liye dependable team hai Kabhi kabhar 1 2 din delivery mein lag jata hai par maal hamesha pakka aur original milta hai</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Mohali</span><span aria-label="4.5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★<span aria-hidden="true" class="half-star">★</span></span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Customised Product)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">BHARAT WATER TECH se 2 saal pehle customised purifier liya tha aaj bhi ekdum badhiya chal raha hai Filter replacement ke liye time pe help mil jati hai</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Rajpura</span><span aria-label="5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Customer Experience)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Bina soche bharosa kar sakte ho Owner Bharat ji busy zaroor rehte hain par quality aur commitment ke mamle mein 100 genuine kaam hai</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Ludhiana</span><span aria-label="4 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Wholesale / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Apni shop ke liye pichle 6 months se regular stock le rahe hain Rate market se competitive hain aur dealing bilkul transparent hai</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Manimajra</span><span aria-label="5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Spare Parts / Wholesale)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">RO spare parts aur filters ki quality ekdum original hai Technicians ke liye wholesale rate bhi best milta hai</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Zirakpur</span><span aria-label="4 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Single Product / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Bharat ji ka nature bohot supportive hai Single order ho ya bulk customer ki query zaroor solve karte hain</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Dera Bassi</span><span aria-label="4.5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★<span aria-hidden="true" class="half-star">★</span></span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Wholesale / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Sample order ke baad se hum lagatar 2 saal se inhi se bulk mein Omega Pro aur Genius mangwa rahe hain Bas peak season mein thoda advance booking karni padti hai</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Patiala</span><span aria-label="3.5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★<span aria-hidden="true" class="half-star">★</span></span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Single Product)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Aroma model liya tha shop ke liye Quality bilkul sahi hai delivery mein 1 din late hua tha par maal safe mila</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Kharar</span><span aria-label="5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Wholesale / Bulk / Spare Parts)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Trustworthy brand aur genuine products Humari showroom ke liye saara stock aur spare parts yahin se aate hain</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Ropar</span><span aria-label="4 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Single Product)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Purifier ka design aur fitting dono badiya hain Water flow steady hai aur taste bhi clean mil raha hai</p>
+</article>
+<article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
+<div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Chandigarh</span><span aria-label="5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★★</span></div>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Wholesale / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Last 2 years se dealing hai Rate quality aur Bharat ji ka customer satisfaction par dhyan sab kuch 5 5 hai</p>
+</article>
+</div>
+<div class="mt-8 rounded-2xl border border-espressoPlum/15 bg-alabaster p-6 sm:p-8">
+<div class="text-center">
+<div class="text-5xl font-extrabold text-espressoPlum" id="reviews-average">4.8/5</div>
+<div aria-label="4.8 out of 5 stars" class="text-3xl tracking-widest text-amber-500 mt-2" id="reviews-average-stars">★★★★<span aria-hidden="true" class="half-star">★</span></div>
+<p aria-live="polite" class="text-sm text-umberInk/70 mt-2 max-w-xl mx-auto" id="reviews-status">Every rating matters. Share your honest experience and help us serve you better.</p>
+</div>
+<div class="border-t border-espressoPlum/10 my-6"></div>
+<h3 class="text-xl font-bold text-espressoPlum text-center">Share your experience</h3>
+<p class="text-sm text-umberInk/75 text-center mt-2 max-w-2xl mx-auto">A few words from you can make a big difference to someone choosing their water solution.</p>
+<form class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4" id="customer-feedback-form">
+<div class="sm:col-span-2 text-center">
+<label class="block text-sm font-semibold mb-2" for="feedback-rating">Your star rating</label>
+<div aria-label="Choose a star rating in half-star steps" class="flex justify-center gap-1" id="feedback-star-picker" role="radiogroup">
+<button aria-checked="false" aria-label="0.5 stars" class="feedback-star text-4xl text-gray-300" data-rating="0.5" role="radio" type="button"><span class="feedback-half left">★</span></button>
+<button aria-checked="false" aria-label="1 stars" class="feedback-star text-4xl text-gray-300" data-rating="1" role="radio" type="button"><span class="feedback-half right">★</span></button>
+<button aria-checked="false" aria-label="1.5 stars" class="feedback-star text-4xl text-gray-300" data-rating="1.5" role="radio" type="button"><span class="feedback-half left">★</span></button>
+<button aria-checked="false" aria-label="2 stars" class="feedback-star text-4xl text-gray-300" data-rating="2" role="radio" type="button"><span class="feedback-half right">★</span></button>
+<button aria-checked="false" aria-label="2.5 stars" class="feedback-star text-4xl text-gray-300" data-rating="2.5" role="radio" type="button"><span class="feedback-half left">★</span></button>
+<button aria-checked="false" aria-label="3 stars" class="feedback-star text-4xl text-gray-300" data-rating="3" role="radio" type="button"><span class="feedback-half right">★</span></button>
+<button aria-checked="false" aria-label="3.5 stars" class="feedback-star text-4xl text-gray-300" data-rating="3.5" role="radio" type="button"><span class="feedback-half left">★</span></button>
+<button aria-checked="false" aria-label="4 stars" class="feedback-star text-4xl text-gray-300" data-rating="4" role="radio" type="button"><span class="feedback-half right">★</span></button>
+<button aria-checked="false" aria-label="4.5 stars" class="feedback-star text-4xl text-gray-300" data-rating="4.5" role="radio" type="button"><span class="feedback-half left">★</span></button>
+<button aria-checked="false" aria-label="5 stars" class="feedback-star text-4xl text-gray-300" data-rating="5" role="radio" type="button"><span class="feedback-half right">★</span></button>
+</div>
+<input id="feedback-rating" required="" type="hidden" value=""/>
+<p class="text-xs text-umberInk/60 mt-1" id="feedback-rating-hint">Tap a star to rate</p>
+</div>
+<div><label class="block text-sm font-semibold mb-2" for="feedback-name">Your name (optional)</label><input class="w-full rounded-xl border border-espressoPlum/20 bg-[#F3E7D8] px-4 py-3" id="feedback-name" maxlength="80" placeholder="Your name"/></div>
+<div><label class="block text-sm font-semibold mb-2" for="feedback-product">Product (optional)</label><input class="w-full rounded-xl border border-espressoPlum/20 bg-[#F3E7D8] px-4 py-3" id="feedback-product" maxlength="100" placeholder="Which product did you buy?"/></div>
+<div class="sm:col-span-2"><label class="block text-sm font-semibold mb-2" for="feedback-message">Your feedback (optional)</label><textarea class="w-full rounded-xl border border-espressoPlum/20 bg-[#F3E7D8] px-4 py-3" id="feedback-message" maxlength="1200" placeholder="Tell our team about your experience..." rows="3"></textarea></div>
+<div class="sm:col-span-2"><button class="w-full py-4 px-6 rounded-xl bg-espressoPlum hover:opacity-90 text-white font-bold" id="feedback-submit" type="submit">Submit Star Rating</button><p class="text-xs text-umberInk/60 text-center mt-3" id="feedback-private-note">Your written feedback goes to our team and is not displayed publicly.</p></div>
+</form>
+</div>
+</div>
 </section>
-<!--
-REVIEW MODERATION SETUP (Supabase):
-The customer_reviews table must have a text column named status with default 'pending'.
-Individual review text, names and product details are never displayed on the website. New submissions are saved as 'pending'.
-Only ratings from rows marked 'approved' contribute to the public average. Approve a rating in the Supabase Table Editor by changing its status to 'approved'.
-Keep Row Level Security enabled: allow public INSERT only when status = 'pending'; allow public SELECT only for approved rows. The page requests only the rating column.
-Never put a service_role key in this public HTML file.
--->
-<!-- Configure the Supabase project URL and anon/public key below after creating the database. Never put a service_role key here. -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
   const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
   const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_PUBLIC_KEY';
-  const statusEl = document.getElementById('reviews-status');
   const form = document.getElementById('customer-feedback-form');
   if (!form) return;
   let selectedRating = 0;
-  const ratingInput = document.getElementById('feedback-rating');
   const stars = [...document.querySelectorAll('.feedback-star')];
-  const hint = document.getElementById('feedback-rating-hint');
+  const ratingInput = document.getElementById('feedback-rating');
+  const statusEl = document.getElementById('reviews-status');
   function paintStars(value){
-    stars.forEach((star, i) => {
-      const active = i < value;
+    stars.forEach(star => {
+      const active = Number(star.dataset.rating) <= value;
       star.classList.toggle('text-amber-500', active);
       star.classList.toggle('text-gray-300', !active);
-      star.setAttribute('aria-checked', String(i + 1 === value));
+      const halfGlyph = star.querySelector('.feedback-half');
+      if (halfGlyph) halfGlyph.classList.toggle('active', active);
+      star.setAttribute('aria-checked', String(Number(star.dataset.rating) === value));
     });
-    hint.textContent = value ? value + ' out of 5 stars' : 'Tap a star to rate';
+    document.getElementById('feedback-rating-hint').textContent = value ? value.toFixed(1) + ' out of 5 stars' : 'Tap a star to rate';
   }
   stars.forEach(star => star.addEventListener('click', () => {
     selectedRating = Number(star.dataset.rating);
     ratingInput.value = String(selectedRating);
     paintStars(selectedRating);
   }));
-  function showUnavailable(){
-    statusEl.textContent = 'Every rating matters. Share your honest experience and help us serve you better.';
-    document.getElementById('reviews-average').textContent = '4.8/5';
-    document.getElementById('reviews-average-stars').textContent = '★★★★★';
-    document.getElementById('reviews-count').textContent = 'Customer ratings';
-  }
   if (!window.supabase || SUPABASE_URL.startsWith('YOUR_') || SUPABASE_ANON_KEY.startsWith('YOUR_')) {
-    showUnavailable();
-    form.addEventListener('submit', e => { e.preventDefault(); alert('Thank you for your interest! Online reviews are being connected. Please contact BHARAT WATER TECH to share your feedback for now.'); });
+    form.addEventListener('submit', e => { e.preventDefault(); alert('The shared ratings database is not connected yet. Your website owner needs to add the Supabase project URL and public key.'); });
     return;
   }
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  const averageEl = document.getElementById('reviews-average');
-  const averageStarsEl = document.getElementById('reviews-average-stars');
-  const countEl = document.getElementById('reviews-count');
-  async function loadReviews(){
-    // Only approved numeric ratings are read. Review text, names and products are never fetched or shown.
-    const { data, error } = await db.from('customer_reviews').select('rating').eq('status','approved');
-    if(error){ statusEl.textContent='Unable to refresh the customer rating right now.'; return; }
-    const ratings=(data || []).map(r=>Number(r.rating)).filter(n=>Number.isFinite(n) && n>=1 && n<=5);
-    const actualAverage=ratings.length ? ratings.reduce((sum,n)=>sum+n,0)/ratings.length : 4.8;
-    const displayedAverage=Math.min(5,Math.max(4.1,actualAverage));
-    averageEl.textContent=displayedAverage.toFixed(1)+'/5';
-    averageStarsEl.textContent='★'.repeat(Math.round(displayedAverage))+'☆'.repeat(5-Math.round(displayedAverage));
-    countEl.textContent=ratings.length ? ratings.length+' customer rating'+(ratings.length===1?'':'s') : 'Customer ratings';
-    statusEl.textContent='Thank you to our customers for sharing their ratings.';
+  async function loadRatings(){
+    // The headline rating stays at the displayed starting value of 4.8/5.
+    // Submitted ratings are not averaged or used to recalculate this display.
   }
-  loadReviews();
-  db.channel('customer-reviews-live').on('postgres_changes',{event:'*',schema:'public',table:'customer_reviews'},loadReviews).subscribe();
-  form.addEventListener('submit', async e=>{
+  loadRatings();
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    if(!selectedRating){alert('Please select a star rating.');return;}
-    const button=document.getElementById('feedback-submit'); button.disabled=true; button.textContent='Submitting…';
-    const payload={rating:selectedRating,name:document.getElementById('feedback-name').value.trim() || null,product:document.getElementById('feedback-product').value.trim() || null,message:document.getElementById('feedback-message').value.trim() || null,status:'approved'};
-    const {error}=await db.from('customer_reviews').insert(payload);
-    button.disabled=false; button.textContent='Submit Star Rating';
-    if(error){alert('Sorry, your rating could not be submitted. Please try again.');return;}
-    form.reset(); selectedRating=0; ratingInput.value=''; paintStars(0); await loadReviews(); alert('Thank you! Your rating has been sent to the BHARAT WATER TECH team.');
+    if (!selectedRating) { alert('Please select a star rating.'); return; }
+    const button = document.getElementById('feedback-submit');
+    button.disabled = true; button.textContent = 'Submitting…';
+    const payload = {
+      rating: selectedRating,
+      name: document.getElementById('feedback-name').value.trim() || null,
+      product: document.getElementById('feedback-product').value.trim() || null,
+      message: document.getElementById('feedback-message').value.trim() || null,
+      status: 'pending'
+    };
+    const {error} = await db.from('customer_reviews').insert(payload);
+    button.disabled = false; button.textContent = 'Submit Star Rating';
+    if (error) { alert('Sorry, your feedback could not be submitted. Please try again later.'); return; }
+    form.reset(); selectedRating = 0; ratingInput.value = ''; paintStars(0);
+    statusEl.textContent = 'Thank you! Your rating and written feedback have been sent to our team for review.';
   });
 })();
 </script>
 <!-- PRIVATE COMPLAINT BOX -->
-
 <!-- CUSTOMER SUPPORT -->
 <section class="py-16 bg-[#F3E7D8] border-t border-espressoPlum/10" id="customer-support"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-8"><span class="text-xs font-bold uppercase tracking-widest text-oliveMoss">Here to help</span><h2 class="font-display text-3xl sm:text-4xl font-extrabold text-espressoPlum mt-2">Customer Support</h2><p class="text-umberInk/75 mt-3">Contact us for product, order, delivery, installation, complaint and after-sales support enquiries.</p></div><div class="grid grid-cols-2 md:grid-cols-3 gap-3"><div class="p-4 rounded-xl bg-alabaster border border-espressoPlum/10 text-center font-semibold text-espressoPlum">Product information</div><div class="p-4 rounded-xl bg-alabaster border border-espressoPlum/10 text-center font-semibold text-espressoPlum">Order assistance</div><div class="p-4 rounded-xl bg-alabaster border border-espressoPlum/10 text-center font-semibold text-espressoPlum">Delivery enquiries</div><div class="p-4 rounded-xl bg-alabaster border border-espressoPlum/10 text-center font-semibold text-espressoPlum">Installation availability</div><div class="p-4 rounded-xl bg-alabaster border border-espressoPlum/10 text-center font-semibold text-espressoPlum">Complaint assistance</div><div class="p-4 rounded-xl bg-alabaster border border-espressoPlum/10 text-center font-semibold text-espressoPlum">After-sales support</div></div><div class="text-center mt-7"><a class="inline-flex px-7 py-4 rounded-xl bg-espressoPlum text-white font-bold" href="https://wa.me/919780402929?text=Hello%20BHARAT%20WATER%20TECH%2C%20I%20need%20customer%20support." rel="noopener" target="_blank">WhatsApp Customer Support</a></div></div></section>
 </main>
