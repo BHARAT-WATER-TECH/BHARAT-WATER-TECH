@@ -822,7 +822,7 @@ const BHARAT_PHOTOS = {"aroma":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
 </article>
 <article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
 <div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Kharar</span><span aria-label="4.5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★<span aria-hidden="true" class="half-star">★</span></span></div>
-<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Wholesale / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Pehle ek sample piece mangwaya tha uski quality dekh kar ab pichle 6 mahine se regular wholesale dealing kar rahe hain Bas WhatsApp pe order update thoda fast mil jaye to 5 5 experience ho jayega</p>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Wholesale / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Pehle ek sample piece mangwaya tha uski quality dekh kar ab pichle 6 mahine se regular wholesale dealing kar rahe hain Bas WhatsApp pe order update thoda fast mil jaye to 5/5 experience ho jayega</p>
 </article>
 <article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
 <div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Chandigarh</span><span aria-label="5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★★</span></div>
@@ -870,7 +870,7 @@ const BHARAT_PHOTOS = {"aroma":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
 </article>
 <article class="rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm">
 <div class="flex items-start justify-between gap-3"><span class="font-bold text-[#4A1028]">Verified Customer · Chandigarh</span><span aria-label="5 out of 5 stars" class="text-amber-500 tracking-widest text-lg whitespace-nowrap">★★★★★</span></div>
-<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Wholesale / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Last 2 years se dealing hai Rate quality aur Bharat ji ka customer satisfaction par dhyan sab kuch 5 5 hai</p>
+<span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Wholesale / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Last 2 years se dealing hai Rate quality aur Bharat ji ka customer satisfaction par dhyan sab kuch 5/5 hai</p>
 </article>
 </div>
 <div class="mt-6" id="approved-customer-reviews-section">
@@ -965,57 +965,70 @@ const BHARAT_PHOTOS = {"aroma":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
   async function loadApprovedCustomerReviews(){
     const list = document.getElementById('approved-customer-reviews');
     if (!list) return;
-    const { data, error } = await db
-      .from('customer_reviews')
-      .select('id, product, city, purchase_type, rating, message, created_at')
-      .eq('status', 'approved')
-      .order('created_at', { ascending: false });
+    list.innerHTML = '<p class="text-center text-[#F3E7D8] md:col-span-2">Loading approved customer reviews...</p>';
 
-    if (error) {
-      console.error('Could not load approved customer reviews:', error);
-      list.textContent = 'Customer reviews are temporarily unavailable.';
-      return;
+    try {
+      const { data, error } = await db
+        .from('customer_reviews')
+        .select('id, product, city, purchase_type, rating, message, status, created_at')
+        .eq('status', 'approved')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('Could not load approved customer reviews:', error);
+        list.innerHTML = '<p class="text-center text-[#F3E7D8] md:col-span-2">Approved reviews could not be loaded right now. Please refresh the page.</p>';
+        return;
+      }
+
+      // Extra client-side check: never display a review unless its status is approved.
+      const approvedReviews = (data || []).filter(review =>
+        String(review.status || '').trim().toLowerCase() === 'approved'
+      );
+
+      list.replaceChildren();
+      if (approvedReviews.length === 0) {
+        list.innerHTML = '<p class="text-center text-[#F3E7D8] md:col-span-2">No additional approved reviews yet.</p>';
+        return;
+      }
+
+      approvedReviews.forEach(review => {
+        const card = document.createElement('article');
+        card.className = 'rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm';
+        const heading = document.createElement('div');
+        heading.className = 'flex flex-wrap items-start justify-between gap-2';
+        const customer = document.createElement('span');
+        customer.className = 'font-bold text-[#4A1028]';
+        customer.textContent = ['Verified Customer', review.city].filter(Boolean).join(' · ');
+        const rating = document.createElement('span');
+        rating.className = 'text-amber-500 font-bold whitespace-nowrap';
+        rating.textContent = `${Number(review.rating).toFixed(1)}/5`;
+        heading.append(customer, rating);
+        card.appendChild(heading);
+
+        if (review.purchase_type) {
+          const purchase = document.createElement('span');
+          purchase.className = 'purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]';
+          purchase.textContent = `(${review.purchase_type})`;
+          card.appendChild(purchase);
+        }
+        if (review.product) {
+          const product = document.createElement('p');
+          product.className = 'text-xs text-[#6B2944] mt-2 font-semibold';
+          product.textContent = `Product: ${review.product}`;
+          card.appendChild(product);
+        }
+        if (review.message) {
+          const message = document.createElement('p');
+          message.className = 'text-sm text-[#38252B]/90 leading-relaxed mt-3';
+          message.textContent = review.message;
+          card.appendChild(message);
+        }
+        list.appendChild(card);
+      });
+    } catch (loadError) {
+      console.error('Unexpected error while loading approved customer reviews:', loadError);
+      list.innerHTML = '<p class="text-center text-[#F3E7D8] md:col-span-2">Approved reviews could not be loaded right now. Please refresh the page.</p>';
     }
-    list.replaceChildren();
-    if (!data || data.length === 0) {
-      list.innerHTML = '<p class="text-center text-[#F3E7D8] md:col-span-2">No additional approved reviews yet.</p>';
-      return;
-    }
-
-    data.forEach(review => {
-      const card = document.createElement('article');
-      card.className = 'rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm';
-      const heading = document.createElement('div');
-      heading.className = 'flex flex-wrap items-start justify-between gap-2';
-      const customer = document.createElement('span');
-      customer.className = 'font-bold text-[#4A1028]';
-      customer.textContent = ['Verified Customer', review.city].filter(Boolean).join(' · ');
-      const rating = document.createElement('span');
-      rating.className = 'text-amber-500 font-bold whitespace-nowrap';
-      rating.textContent = `${Number(review.rating).toFixed(1)}/5`;
-      heading.append(customer, rating);
-      card.appendChild(heading);
-
-      if (review.purchase_type) {
-        const purchase = document.createElement('span');
-        purchase.className = 'purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]';
-        purchase.textContent = `(${review.purchase_type})`;
-        card.appendChild(purchase);
-      }
-      if (review.product) {
-        const product = document.createElement('p');
-        product.className = 'text-xs text-[#6B2944] mt-2 font-semibold';
-        product.textContent = `Product: ${review.product}`;
-        card.appendChild(product);
-      }
-      if (review.message) {
-        const message = document.createElement('p');
-        message.className = 'text-sm text-[#38252B]/90 leading-relaxed mt-3';
-        message.textContent = review.message;
-        card.appendChild(message);
-      }
-      list.appendChild(card);
-    });
   }
   loadApprovedCustomerReviews();
 
