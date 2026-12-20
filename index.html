@@ -216,8 +216,12 @@ const BHARAT_PHOTOS = {"aroma":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
 <div class="flex items-center space-x-4">
 <a class="hover:text-mossTint transition-colors flex items-center gap-1.5 font-medium" href="tel:+919780402929">
 <i class="fa-solid fa-phone text-terracotta text-xs"></i>
-<span>+91 9780402929 (BHARAT)</span>
+<span>Owner: +91 9780402929</span>
 </a>
+<span class="text-white/25">|</span>
+<a class="hover:text-mossTint transition-colors font-medium" href="tel:+919888166769">Team Main: +91 9888166769</a>
+<span class="text-white/25">|</span>
+<a class="hover:text-mossTint transition-colors font-medium" href="tel:+919115724769">Team Secondary: +91 9115724769</a>
 <span class="text-white/25">|</span>
 <a class="text-mossTint hover:text-white font-semibold underline decoration-terracotta underline-offset-4 transition-colors" href="https://wa.me/919780402929?text=Hello%20BHARAT%20WATER%20TECH,%20I%20want%20to%20enquire%20about%20RO%20purifiers,%20spare%20parts%20or%20wholesale%20orders." rel="noopener" target="_blank">
                     WhatsApp Direct
@@ -595,6 +599,27 @@ const BHARAT_PHOTOS = {"aroma":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
 <span class="font-display text-lg font-extrabold text-espressoPlum">9780402929 (+91 9780402929)</span>
 </div>
 </a>
+<div class="bg-alabaster p-5 rounded-2xl border border-espressoPlum/15">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 rounded-xl bg-oliveMoss text-white flex items-center justify-center shrink-0">
+<i class="fa-solid fa-users text-lg"></i>
+</div>
+<div>
+<span class="block text-xs font-bold uppercase tracking-wider text-umberInk/60">Team Contact Numbers</span>
+<span class="font-display text-base font-extrabold text-espressoPlum">BHARAT WATER TECH Team</span>
+</div>
+</div>
+<div class="space-y-2 pl-1">
+<a class="flex items-center justify-between gap-3 rounded-xl bg-[#F3E7D8] px-4 py-3 hover:bg-[#EAD8C7] transition-colors" href="tel:+919888166769">
+<span><span class="block text-xs font-bold text-oliveMoss">Main Team Number</span><span class="font-display text-lg font-extrabold text-espressoPlum">+91 9888166769</span></span>
+<i class="fa-solid fa-phone text-oliveMoss"></i>
+</a>
+<a class="flex items-center justify-between gap-3 rounded-xl bg-[#F3E7D8] px-4 py-3 hover:bg-[#EAD8C7] transition-colors" href="tel:+919115724769">
+<span><span class="block text-xs font-bold text-oliveMoss">Secondary Team Number</span><span class="font-display text-lg font-extrabold text-espressoPlum">+91 9115724769</span></span>
+<i class="fa-solid fa-phone text-oliveMoss"></i>
+</a>
+</div>
+</div>
 <a class="bg-alabaster hover:bg-[#F3E7D8] p-5 rounded-2xl border border-espressoPlum/15 flex items-center gap-4 transition-colors" href="https://wa.me/919780402929?text=Hello%20BHARAT%20WATER%20TECH,%20I%20would%20like%20to%20enquire%20about%20RO%20purifiers,%20spare%20parts%20or%20wholesale%20orders." rel="noopener" target="_blank">
 <div class="w-12 h-12 rounded-xl bg-terracotta text-white flex items-center justify-center shrink-0">
 <i class="fa-brands fa-whatsapp text-2xl"></i>
@@ -857,6 +882,7 @@ const BHARAT_PHOTOS = {"aroma":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
 </div>
 <div><label class="block text-sm font-semibold mb-2" for="feedback-name">Your name (optional)</label><input class="w-full rounded-xl border border-espressoPlum/20 bg-[#F3E7D8] px-4 py-3" id="feedback-name" maxlength="80" placeholder="Your name"/></div>
 <div><label class="block text-sm font-semibold mb-2" for="feedback-product">Product (optional)</label><input class="w-full rounded-xl border border-espressoPlum/20 bg-[#F3E7D8] px-4 py-3" id="feedback-product" maxlength="100" placeholder="Which product did you buy?"/></div>
+<div><label class="block text-sm font-semibold mb-2" for="feedback-purchase-type">What did you purchase? <span aria-hidden="true">*</span></label><select class="w-full rounded-xl border border-espressoPlum/20 bg-[#F3E7D8] px-4 py-3" id="feedback-purchase-type" required><option value="">Select purchase type</option><option value="Single Product">Single Product</option><option value="Spare Parts">Spare Parts</option><option value="Wholesale / Bulk">Wholesale / Bulk</option><option value="Spare Parts / Wholesale">Spare Parts / Wholesale</option><option value="Customised Product">Customised Product</option><option value="Other">Other</option></select></div>
 <div class="sm:col-span-2"><label class="block text-sm font-semibold mb-2" for="feedback-message">Your feedback (optional)</label><textarea class="w-full rounded-xl border border-espressoPlum/20 bg-[#F3E7D8] px-4 py-3" id="feedback-message" maxlength="1200" placeholder="Tell our team about your experience..." rows="3"></textarea></div>
 <div class="sm:col-span-2"><button class="w-full py-4 px-6 rounded-xl bg-espressoPlum hover:opacity-90 text-white font-bold" id="feedback-submit" type="submit">Submit Star Rating</button><p class="text-xs text-umberInk/60 text-center mt-3" id="feedback-private-note">Your written feedback goes to our team and is not displayed publicly.</p></div>
 </form>
@@ -866,14 +892,21 @@ const BHARAT_PHOTOS = {"aroma":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
+  // Supabase project root URL only. Do not append /rest/v1 here:
+  // supabase-js adds the REST path automatically.
   const SUPABASE_URL = 'https://mjrdysmughgoxlihdlut.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_lV8pFPNflBG_z7ioAuX4KA_oipy8qzd';
+
   const form = document.getElementById('customer-feedback-form');
   if (!form) return;
+
   let selectedRating = 0;
   const stars = [...document.querySelectorAll('.feedback-star')];
   const ratingInput = document.getElementById('feedback-rating');
   const statusEl = document.getElementById('reviews-status');
+  const submitButton = document.getElementById('feedback-submit');
+  const ratingHint = document.getElementById('feedback-rating-hint');
+
   function paintStars(value){
     stars.forEach(star => {
       const active = Number(star.dataset.rating) <= value;
@@ -883,46 +916,79 @@ const BHARAT_PHOTOS = {"aroma":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
       if (halfGlyph) halfGlyph.classList.toggle('active', active);
       star.setAttribute('aria-checked', String(Number(star.dataset.rating) === value));
     });
-    document.getElementById('feedback-rating-hint').textContent = value ? value.toFixed(1) + ' out of 5 stars' : 'Tap a star to rate';
+    if (ratingHint) ratingHint.textContent = value ? value.toFixed(1) + ' out of 5 stars' : 'Tap a star to rate';
   }
+
   stars.forEach(star => star.addEventListener('click', () => {
     selectedRating = Number(star.dataset.rating);
     ratingInput.value = String(selectedRating);
     paintStars(selectedRating);
   }));
-  if (!window.supabase || SUPABASE_URL.startsWith('YOUR_') || SUPABASE_ANON_KEY.startsWith('YOUR_')) {
-    form.addEventListener('submit', e => { e.preventDefault(); alert('The shared ratings database is not connected yet. Your website owner needs to add the Supabase project URL and public key.'); });
+
+  if (!window.supabase || !window.supabase.createClient) {
+    statusEl.textContent = 'The review form could not connect. Please refresh the page or contact BHARAT WATER TECH.';
+    form.addEventListener('submit', e => e.preventDefault());
     return;
   }
+
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  async function loadRatings(){
-    // The headline rating stays at the displayed starting value of 4.8/5.
-    // Submitted ratings are not averaged or used to recalculate this display.
-  }
-  loadRatings();
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    if (!selectedRating) { alert('Please select a star rating.'); return; }
-    const button = document.getElementById('feedback-submit');
-    button.disabled = true; button.textContent = 'Submitting…';
+
+    const purchaseType = document.getElementById('feedback-purchase-type').value;
+    if (!selectedRating) {
+      statusEl.textContent = 'Please select a star rating before submitting.';
+      return;
+    }
+    if (!purchaseType) {
+      statusEl.textContent = 'Please select what you purchased.';
+      document.getElementById('feedback-purchase-type').focus();
+      return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'Submitting…';
+    statusEl.textContent = 'Sending your feedback securely…';
+
+    // Column names must match the customer_reviews table in Supabase:
+    // rating, name, product, purchase_type, message, status.
     const payload = {
       rating: selectedRating,
       name: document.getElementById('feedback-name').value.trim() || null,
       product: document.getElementById('feedback-product').value.trim() || null,
+      purchase_type: purchaseType,
       message: document.getElementById('feedback-message').value.trim() || null,
       status: 'pending'
     };
-    const {error} = await db.from('customer_reviews').insert(payload);
-    button.disabled = false; button.textContent = 'Submit Star Rating';
-    if (error) { alert('Sorry, your feedback could not be submitted. Please try again later.'); return; }
-    form.reset(); selectedRating = 0; ratingInput.value = ''; paintStars(0);
-    statusEl.textContent = 'Thank you! Your rating and written feedback have been sent to our team for review.';
+
+    try {
+      // Use the table API through supabase-js. Do not add /rest/v1 manually.
+      const { error } = await db.from('customer_reviews').insert(payload);
+
+      if (error) {
+        console.error('Supabase customer_reviews insert failed:', error);
+        statusEl.textContent = 'Your feedback could not be submitted. Please check the review table permissions and column names, then try again.';
+        return;
+      }
+
+      form.reset();
+      selectedRating = 0;
+      ratingInput.value = '';
+      paintStars(0);
+      statusEl.textContent = 'Thank you! Your rating and feedback have been sent to our team for approval. It will not appear publicly until approved.';
+    } catch (error) {
+      console.error('Review submission error:', error);
+      statusEl.textContent = 'A connection error occurred. Please check your internet connection and try again.';
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = 'Submit Star Rating';
+    }
   });
-})();
-</script>
+})();</script>
 <!-- PRIVATE COMPLAINT BOX -->
 <!-- CUSTOMER SUPPORT -->
-<section class="py-16 bg-[#F3E7D8] border-t border-espressoPlum/10" id="customer-support"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-8"><span class="text-xs font-bold uppercase tracking-widest text-oliveMoss">Here to help</span><h2 class="font-display text-3xl sm:text-4xl font-extrabold text-espressoPlum mt-2">Customer Support</h2><p class="text-umberInk/75 mt-3">Contact us for product, order, delivery, installation, complaint and after-sales support enquiries.</p></div><div class="grid grid-cols-2 md:grid-cols-3 gap-3"><div class="p-4 rounded-xl bg-alabaster border border-espressoPlum/10 text-center font-semibold text-espressoPlum">Product information</div><div class="p-4 rounded-xl bg-alabaster border border-espressoPlum/10 text-center font-semibold text-espressoPlum">Order assistance</div><div class="p-4 rounded-xl bg-alabaster border border-espressoPlum/10 text-center font-semibold text-espressoPlum">Delivery enquiries</div><div class="p-4 rounded-xl bg-alabaster border border-espressoPlum/10 text-center font-semibold text-espressoPlum">Installation availability</div><div class="p-4 rounded-xl bg-alabaster border border-espressoPlum/10 text-center font-semibold text-espressoPlum">Complaint assistance</div><div class="p-4 rounded-xl bg-alabaster border border-espressoPlum/10 text-center font-semibold text-espressoPlum">After-sales support</div></div><div class="text-center mt-7"><a class="inline-flex px-7 py-4 rounded-xl bg-espressoPlum text-white font-bold" href="https://wa.me/919780402929?text=Hello%20BHARAT%20WATER%20TECH%2C%20I%20need%20customer%20support." rel="noopener" target="_blank">WhatsApp Customer Support</a></div></div></section>
+<section class="py-16 bg-[#F3E7D8] border-t border-espressoPlum/10" id="customer-support"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-8"><span class="text-xs font-bold uppercase tracking-widest text-oliveMoss">Here to help</span><h2 class="font-display text-3xl sm:text-4xl font-extrabold text-espressoPlum mt-2">Customer Support</h2><p class="text-umberInk/75 mt-3">Contact us for product, order, delivery, installation, complaint and after-sales support enquiries.</p></div><div class="grid grid-cols-2 md:grid-cols-3 gap-3"><div class="p-4 rounded-xl bg-alabaster border border-espressoPlum/10 text-center font-semibold text-espressoPlum">Product information</div><div class="p-4 rounded-xl bg-alabaster border border-espressoPlum/10 text-center font-semibold text-espressoPlum">Order assistance</div><div class="p-4 rounded-xl bg-alabaster border border-espressoPlum/10 text-center font-semibold text-espressoPlum">Delivery enquiries</div><div class="p-4 rounded-xl bg-alabaster border border-espressoPlum/10 text-center font-semibold text-espressoPlum">Installation availability</div><div class="p-4 rounded-xl bg-alabaster border border-espressoPlum/10 text-center font-semibold text-espressoPlum">Complaint assistance</div><div class="p-4 rounded-xl bg-alabaster border border-espressoPlum/10 text-center font-semibold text-espressoPlum">After-sales support</div></div><div class="flex flex-wrap justify-center gap-3 mt-7"><a class="inline-flex px-5 py-3 rounded-xl bg-alabaster border border-espressoPlum/15 text-espressoPlum font-bold" href="tel:+919888166769"><i class="fa-solid fa-phone mr-2"></i>Call Team: +91 9888166769</a><a class="inline-flex px-5 py-3 rounded-xl bg-alabaster border border-espressoPlum/15 text-espressoPlum font-bold" href="tel:+919115724769"><i class="fa-solid fa-phone mr-2"></i>Call Team: +91 9115724769</a><a class="inline-flex px-7 py-3 rounded-xl bg-espressoPlum text-white font-bold" href="https://wa.me/919780402929?text=Hello%20BHARAT%20WATER%20TECH%2C%20I%20need%20customer%20support." rel="noopener" target="_blank">WhatsApp Customer Support (Owner)</a></div></div></section>
 </main>
 <!-- FOOTER -->
 <footer class="bg-espressoDark text-alabasterCard py-10 px-4 border-t border-white/10">
@@ -934,6 +1000,10 @@ const BHARAT_PHOTOS = {"aroma":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
 <div class="text-xs text-alabasterCard/85">
                 Owner: <strong class="text-white">BHARAT</strong> •
                 <a class="text-terracotta font-semibold hover:text-white" href="tel:+919780402929">+91 9780402929</a>
+                <span class="text-white/30"> | </span>Team Main:
+                <a class="text-terracotta font-semibold hover:text-white" href="tel:+919888166769">+91 9888166769</a>
+                <span class="text-white/30"> | </span>Team Secondary:
+                <a class="text-terracotta font-semibold hover:text-white" href="tel:+919115724769">+91 9115724769</a>
 </div>
 </div>
 </footer>
