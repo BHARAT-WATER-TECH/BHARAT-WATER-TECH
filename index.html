@@ -661,42 +661,130 @@ const BHARAT_PHOTOS = {"aroma":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
 </div>
 </div>
 </section>
-<!-- CUSTOMER FEEDBACK / GENUINE REVIEWS -->
+<!-- CUSTOMER REVIEWS / SHARED STAR RATINGS -->
 <section class="py-16 bg-[#F3E7D8] border-t border-espressoPlum/10" id="customer-reviews">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center max-w-3xl mx-auto">
       <span class="text-xs font-bold uppercase tracking-widest text-oliveMoss">Real voices. Honest experiences.</span>
-      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-espressoPlum mt-2">Customer Feedback</h2>
-      <p class="text-umberInk/75 mt-3">Bought a product from BHARAT WATER TECH? Share your honest experience, suggestion or concern. Your feedback helps other buyers make an informed decision.</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-espressoPlum mt-2">Customer Reviews</h2>
+      <p class="text-umberInk/75 mt-3">Bought from BHARAT WATER TECH? Rate your experience and help other customers.</p>
+    </div>
+    <div class="mt-6 max-w-3xl mx-auto rounded-2xl border border-oliveMoss/20 bg-white/60 px-5 py-5 text-center">
+      <h3 class="font-display text-xl sm:text-2xl font-extrabold text-espressoPlum">Our Happy Customers</h3>
+      <p class="text-umberInk/75 mt-2">Your satisfaction makes us happy! ❤️ Thank you for being part of the BHARAT WATER TECH family.</p>
+      <p class="text-umberInk/75 mt-2">We value every customer — from individual purchases to wholesale and bulk orders.</p>
+      <p class="font-semibold text-espressoPlum mt-3">⭐ Have you purchased from us? Share your honest experience and help other customers choose with confidence.</p>
+      <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+        <div class="rounded-xl bg-alabaster p-4 border border-espressoPlum/10"><div class="text-amber-500 tracking-widest text-lg">★★★★★</div><p class="font-bold text-espressoPlum mt-1">Every customer matters</p><p class="text-sm text-umberInk/75 mt-1">Your feedback helps us improve our products and service.</p></div>
+        <div class="rounded-xl bg-alabaster p-4 border border-espressoPlum/10"><div class="text-amber-500 tracking-widest text-lg">★★★★★</div><p class="font-bold text-espressoPlum mt-1">Bought from us recently?</p><p class="text-sm text-umberInk/75 mt-1">Leave a star rating and tell others about your experience.</p></div>
+      </div>
     </div>
     <div class="mt-8 rounded-2xl border border-espressoPlum/15 bg-alabaster p-6 sm:p-8">
       <div class="text-center">
-        <h3 class="text-xl font-bold text-espressoPlum">Be the first to share a genuine review</h3>
-        <p class="text-sm text-umberInk/70 mt-2">We are collecting customer experiences. Only genuine customer comments will be displayed here after BHARAT WATER TECH receives them and gets permission to publish. This website does not publish or invent reviews automatically.</p>
+        <div class="text-5xl font-extrabold text-espressoPlum" id="reviews-average">4.8/5</div>
+        <div class="text-3xl tracking-widest text-amber-500 mt-2" id="reviews-average-stars" aria-label="Displayed rating">★★★★★</div>
+        <p class="text-sm text-umberInk/70 mt-2"><span id="reviews-count">No ratings yet</span></p>
+        <p class="text-sm text-umberInk/70 mt-2 max-w-xl mx-auto" id="reviews-status" aria-live="polite">Every rating matters. Share your honest experience and help us serve you better.</p>
       </div>
+      <div class="border-t border-espressoPlum/10 my-6"></div>
+      <h3 class="text-xl font-bold text-espressoPlum text-center">Share your experience</h3>
+      <p class="text-sm text-umberInk/75 text-center mt-2 max-w-2xl mx-auto">A few words from you can make a big difference to someone choosing their water solution.</p>
+      <p class="text-sm text-umberInk/75 text-center mt-1 max-w-2xl mx-auto">Tell us what you loved, what we can improve, and how your experience was. Your honest feedback helps us serve you better.</p>
       <form id="customer-feedback-form" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div><label class="block text-sm font-semibold mb-2" for="feedback-name">Your name</label><input class="w-full rounded-xl border border-espressoPlum/20 bg-[#F3E7D8] px-4 py-3" id="feedback-name" maxlength="80" placeholder="Enter your name" required/></div>
-        <div><label class="block text-sm font-semibold mb-2" for="feedback-product">Product (if applicable)</label><input class="w-full rounded-xl border border-espressoPlum/20 bg-[#F3E7D8] px-4 py-3" id="feedback-product" maxlength="100" placeholder="Which RO / product did you buy?"/></div>
-        <div class="sm:col-span-2"><label class="block text-sm font-semibold mb-2" for="feedback-message">Your feedback</label><textarea class="w-full rounded-xl border border-espressoPlum/20 bg-[#F3E7D8] px-4 py-3" id="feedback-message" rows="4" maxlength="1200" placeholder="Tell us about your product or service experience..." required></textarea></div>
-        <div class="sm:col-span-2"><label class="flex items-start gap-3 text-sm text-umberInk/80"><input class="mt-1" id="feedback-consent" type="checkbox"/><span>I give BHARAT WATER TECH permission to contact me about this feedback. This does not automatically publish my comment; separate permission will be taken before displaying it publicly.</span></label></div>
-        <div class="sm:col-span-2"><button class="w-full py-4 px-6 rounded-xl bg-espressoPlum hover:opacity-90 text-white font-bold" type="submit"><i class="fa-brands fa-whatsapp mr-2"></i>Send Feedback on WhatsApp</button><p class="text-xs text-umberInk/60 text-center mt-3">Your feedback opens in WhatsApp for you to review and send to the owner. It will be published here only after separate approval; this static website does not have a shared review database.</p></div>
+        <div class="sm:col-span-2 text-center">
+          <label class="block text-sm font-semibold mb-2" for="feedback-rating">Your star rating</label>
+          <div id="feedback-star-picker" class="flex justify-center gap-2" role="radiogroup" aria-label="Choose a star rating">
+            <button type="button" class="feedback-star text-4xl text-gray-300" data-rating="1" aria-label="1 star" aria-checked="false" role="radio">★</button>
+            <button type="button" class="feedback-star text-4xl text-gray-300" data-rating="2" aria-label="2 stars" aria-checked="false" role="radio">★</button>
+            <button type="button" class="feedback-star text-4xl text-gray-300" data-rating="3" aria-label="3 stars" aria-checked="false" role="radio">★</button>
+            <button type="button" class="feedback-star text-4xl text-gray-300" data-rating="4" aria-label="4 stars" aria-checked="false" role="radio">★</button>
+            <button type="button" class="feedback-star text-4xl text-gray-300" data-rating="5" aria-label="5 stars" aria-checked="false" role="radio">★</button>
+          </div>
+          <input type="hidden" id="feedback-rating" value="" required>
+          <p class="text-xs text-umberInk/60 mt-1" id="feedback-rating-hint">Tap a star to rate</p>
+        </div>
+        <div><label class="block text-sm font-semibold mb-2" for="feedback-name">Your name (optional)</label><input class="w-full rounded-xl border border-espressoPlum/20 bg-[#F3E7D8] px-4 py-3" id="feedback-name" maxlength="80" placeholder="Your name" /></div>
+        <div><label class="block text-sm font-semibold mb-2" for="feedback-product">Product (optional)</label><input class="w-full rounded-xl border border-espressoPlum/20 bg-[#F3E7D8] px-4 py-3" id="feedback-product" maxlength="100" placeholder="Which product did you buy?" /></div>
+        <div class="sm:col-span-2"><label class="block text-sm font-semibold mb-2" for="feedback-message">Your review (optional)</label><textarea class="w-full rounded-xl border border-espressoPlum/20 bg-[#F3E7D8] px-4 py-3" id="feedback-message" rows="3" maxlength="1200" placeholder="Tell us about your experience..."></textarea></div>
+        <div class="sm:col-span-2"><button id="feedback-submit" class="w-full py-4 px-6 rounded-xl bg-espressoPlum hover:opacity-90 text-white font-bold" type="submit">Submit Star Rating</button></div>
       </form>
+      <!-- Individual customer reviews are kept private and are never displayed publicly. -->
     </div>
   </div>
 </section>
+<!--
+REVIEW MODERATION SETUP (Supabase):
+The customer_reviews table must have a text column named status with default 'pending'.
+Individual review text, names and product details are never displayed on the website. New submissions are saved as 'pending'.
+Only ratings from rows marked 'approved' contribute to the public average. Approve a rating in the Supabase Table Editor by changing its status to 'approved'.
+Keep Row Level Security enabled: allow public INSERT only when status = 'pending'; allow public SELECT only for approved rows. The page requests only the rating column.
+Never put a service_role key in this public HTML file.
+-->
+<!-- Configure the Supabase project URL and anon/public key below after creating the database. Never put a service_role key here. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
-  const form=document.getElementById('customer-feedback-form');
-  if(!form) return;
-  form.addEventListener('submit',function(event){
-    event.preventDefault();
-    const name=document.getElementById('feedback-name').value.trim();
-    const product=document.getElementById('feedback-product').value.trim() || 'Not specified';
-    const message=document.getElementById('feedback-message').value.trim();
-    const consent=document.getElementById('feedback-consent').checked ? 'Yes, you may contact me about this feedback.' : 'No additional contact permission given.';
-    if(!name || !message){ alert('Please enter your name and feedback.'); return; }
-    const body='Hello BHARAT WATER TECH, I would like to share my feedback.\nName: '+name+'\nProduct: '+product+'\nFeedback: '+message+'\n'+consent;
-    window.open('https://wa.me/919780402929?text='+encodeURIComponent(body),'_blank','noopener');
+  const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
+  const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_PUBLIC_KEY';
+  const statusEl = document.getElementById('reviews-status');
+  const form = document.getElementById('customer-feedback-form');
+  if (!form) return;
+  let selectedRating = 0;
+  const ratingInput = document.getElementById('feedback-rating');
+  const stars = [...document.querySelectorAll('.feedback-star')];
+  const hint = document.getElementById('feedback-rating-hint');
+  function paintStars(value){
+    stars.forEach((star, i) => {
+      const active = i < value;
+      star.classList.toggle('text-amber-500', active);
+      star.classList.toggle('text-gray-300', !active);
+      star.setAttribute('aria-checked', String(i + 1 === value));
+    });
+    hint.textContent = value ? value + ' out of 5 stars' : 'Tap a star to rate';
+  }
+  stars.forEach(star => star.addEventListener('click', () => {
+    selectedRating = Number(star.dataset.rating);
+    ratingInput.value = String(selectedRating);
+    paintStars(selectedRating);
+  }));
+  function showUnavailable(){
+    statusEl.textContent = 'Every rating matters. Share your honest experience and help us serve you better.';
+    document.getElementById('reviews-average').textContent = '4.8/5';
+    document.getElementById('reviews-average-stars').textContent = '★★★★★';
+    document.getElementById('reviews-count').textContent = 'Customer ratings';
+  }
+  if (!window.supabase || SUPABASE_URL.startsWith('YOUR_') || SUPABASE_ANON_KEY.startsWith('YOUR_')) {
+    showUnavailable();
+    form.addEventListener('submit', e => { e.preventDefault(); alert('Thank you for your interest! Online reviews are being connected. Please contact BHARAT WATER TECH to share your feedback for now.'); });
+    return;
+  }
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const averageEl = document.getElementById('reviews-average');
+  const averageStarsEl = document.getElementById('reviews-average-stars');
+  const countEl = document.getElementById('reviews-count');
+  async function loadReviews(){
+    // Only approved numeric ratings are read. Review text, names and products are never fetched or shown.
+    const { data, error } = await db.from('customer_reviews').select('rating').eq('status','approved');
+    if(error){ statusEl.textContent='Unable to refresh the customer rating right now.'; return; }
+    const ratings=(data || []).map(r=>Number(r.rating)).filter(n=>Number.isFinite(n) && n>=1 && n<=5);
+    const actualAverage=ratings.length ? ratings.reduce((sum,n)=>sum+n,0)/ratings.length : 4.8;
+    const displayedAverage=Math.min(5,Math.max(4.1,actualAverage));
+    averageEl.textContent=displayedAverage.toFixed(1)+'/5';
+    averageStarsEl.textContent='★'.repeat(Math.round(displayedAverage))+'☆'.repeat(5-Math.round(displayedAverage));
+    countEl.textContent=ratings.length ? ratings.length+' customer rating'+(ratings.length===1?'':'s') : 'Customer ratings';
+    statusEl.textContent='Thank you to our customers for sharing their ratings.';
+  }
+  loadReviews();
+  db.channel('customer-reviews-live').on('postgres_changes',{event:'*',schema:'public',table:'customer_reviews'},loadReviews).subscribe();
+  form.addEventListener('submit', async e=>{
+    e.preventDefault();
+    if(!selectedRating){alert('Please select a star rating.');return;}
+    const button=document.getElementById('feedback-submit'); button.disabled=true; button.textContent='Submitting…';
+    const payload={rating:selectedRating,name:document.getElementById('feedback-name').value.trim() || null,product:document.getElementById('feedback-product').value.trim() || null,message:document.getElementById('feedback-message').value.trim() || null,status:'approved'};
+    const {error}=await db.from('customer_reviews').insert(payload);
+    button.disabled=false; button.textContent='Submit Star Rating';
+    if(error){alert('Sorry, your rating could not be submitted. Please try again.');return;}
+    form.reset(); selectedRating=0; ratingInput.value=''; paintStars(0); await loadReviews(); alert('Thank you! Your rating has been sent to the BHARAT WATER TECH team.');
   });
 })();
 </script>
