@@ -902,6 +902,7 @@ const BHARAT_PHOTOS = {"aroma":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
 </div>
 <div><label class="block text-sm font-semibold mb-2" for="feedback-name">Your name (optional)</label><input class="w-full rounded-xl border border-espressoPlum/20 bg-[#F3E7D8] px-4 py-3" id="feedback-name" maxlength="80" placeholder="Your name"/></div>
 <div><label class="block text-sm font-semibold mb-2" for="feedback-product">Product (optional)</label><input class="w-full rounded-xl border border-espressoPlum/20 bg-[#F3E7D8] px-4 py-3" id="feedback-product" maxlength="100" placeholder="Which product did you buy?"/></div>
+<div><label class="block text-sm font-semibold mb-2" for="feedback-city">City *</label><input class="w-full rounded-xl border border-espressoPlum/20 bg-[#F3E7D8] px-4 py-3" id="feedback-city" maxlength="100" placeholder="Enter your city" required/></div>
 <div><label class="block text-sm font-semibold mb-2" for="feedback-purchase-type">What did you purchase? <span aria-hidden="true">*</span></label><select class="w-full rounded-xl border border-espressoPlum/20 bg-[#F3E7D8] px-4 py-3" id="feedback-purchase-type" required><option value="">Select purchase type</option><option value="Single Product">Single Product</option><option value="Spare Parts">Spare Parts</option><option value="Wholesale / Bulk">Wholesale / Bulk</option><option value="Spare Parts / Wholesale">Spare Parts / Wholesale</option><option value="Customised Product">Customised Product</option><option value="Other">Other</option></select></div>
 <div class="sm:col-span-2"><label class="block text-sm font-semibold mb-2" for="feedback-message">Your feedback (optional)</label><textarea class="w-full rounded-xl border border-espressoPlum/20 bg-[#F3E7D8] px-4 py-3" id="feedback-message" maxlength="1200" placeholder="Tell our team about your experience..." rows="3"></textarea></div>
 <div class="sm:col-span-2"><button class="w-full py-4 px-6 rounded-xl bg-espressoPlum hover:opacity-90 text-white font-bold" id="feedback-submit" type="submit">Submit Star Rating</button><p class="text-xs text-umberInk/60 text-center mt-3" id="feedback-private-note">Your written feedback goes to our team and is not displayed publicly.</p></div>
@@ -957,6 +958,12 @@ const BHARAT_PHOTOS = {"aroma":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
     e.preventDefault();
 
     const purchaseType = document.getElementById('feedback-purchase-type').value;
+    const customerCity = document.getElementById('feedback-city').value.trim();
+    if (!customerCity) {
+      statusEl.textContent = 'Please enter your city.';
+      document.getElementById('feedback-city').focus();
+      return;
+    }
     if (!selectedRating) {
       statusEl.textContent = 'Please select a star rating before submitting.';
       return;
@@ -972,11 +979,12 @@ const BHARAT_PHOTOS = {"aroma":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
     statusEl.textContent = 'Sending your feedback securely…';
 
     // Column names must match the customer_reviews table in Supabase:
-    // rating, name, product, purchase_type, message, status.
+    // rating, name, product, city, purchase_type, message, status.
     const payload = {
       rating: selectedRating,
       name: document.getElementById('feedback-name').value.trim() || null,
       product: document.getElementById('feedback-product').value.trim() || null,
+      city: customerCity,
       purchase_type: purchaseType,
       message: document.getElementById('feedback-message').value.trim() || null,
       status: 'pending'
