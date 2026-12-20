@@ -873,6 +873,12 @@ const BHARAT_PHOTOS = {"aroma":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
 <span class="purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]">(Wholesale / Bulk)</span><p class="text-sm text-[#38252B]/90 leading-relaxed mt-3">Last 2 years se dealing hai Rate quality aur Bharat ji ka customer satisfaction par dhyan sab kuch 5 5 hai</p>
 </article>
 </div>
+<div class="mt-6" id="approved-customer-reviews-section">
+<h3 class="font-display text-2xl font-extrabold text-[#FFF8ED] text-center mb-4">More Customer Reviews</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="approved-customer-reviews" aria-live="polite">
+<p class="text-center text-[#F3E7D8] md:col-span-2">Loading approved customer reviews...</p>
+</div>
+</div>
 <div class="mt-8 rounded-2xl border border-espressoPlum/15 bg-alabaster p-6 sm:p-8">
 <div class="text-center">
 <div class="text-5xl font-extrabold text-espressoPlum" id="reviews-average">4.8/5</div>
@@ -953,6 +959,65 @@ const BHARAT_PHOTOS = {"aroma":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
   }
 
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  // Load only reviews explicitly approved by the site owner.
+  // Existing hand-written testimonials above remain untouched.
+  async function loadApprovedCustomerReviews(){
+    const list = document.getElementById('approved-customer-reviews');
+    if (!list) return;
+    const { data, error } = await db
+      .from('customer_reviews')
+      .select('id, product, city, purchase_type, rating, message, created_at')
+      .eq('status', 'approved')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.error('Could not load approved customer reviews:', error);
+      list.textContent = 'Customer reviews are temporarily unavailable.';
+      return;
+    }
+    list.replaceChildren();
+    if (!data || data.length === 0) {
+      list.innerHTML = '<p class="text-center text-[#F3E7D8] md:col-span-2">No additional approved reviews yet.</p>';
+      return;
+    }
+
+    data.forEach(review => {
+      const card = document.createElement('article');
+      card.className = 'rounded-2xl border border-[#6B2944]/15 bg-[#FFFDF9] p-5 shadow-sm';
+      const heading = document.createElement('div');
+      heading.className = 'flex flex-wrap items-start justify-between gap-2';
+      const customer = document.createElement('span');
+      customer.className = 'font-bold text-[#4A1028]';
+      customer.textContent = ['Verified Customer', review.city].filter(Boolean).join(' · ');
+      const rating = document.createElement('span');
+      rating.className = 'text-amber-500 font-bold whitespace-nowrap';
+      rating.textContent = `${Number(review.rating).toFixed(1)}/5`;
+      heading.append(customer, rating);
+      card.appendChild(heading);
+
+      if (review.purchase_type) {
+        const purchase = document.createElement('span');
+        purchase.className = 'purchase-type-label inline-block mt-2 rounded-full border border-[#D6B36A]/50 bg-[#FBF5E8] px-3 py-1 text-xs font-semibold text-[#4A1028]';
+        purchase.textContent = `(${review.purchase_type})`;
+        card.appendChild(purchase);
+      }
+      if (review.product) {
+        const product = document.createElement('p');
+        product.className = 'text-xs text-[#6B2944] mt-2 font-semibold';
+        product.textContent = `Product: ${review.product}`;
+        card.appendChild(product);
+      }
+      if (review.message) {
+        const message = document.createElement('p');
+        message.className = 'text-sm text-[#38252B]/90 leading-relaxed mt-3';
+        message.textContent = review.message;
+        card.appendChild(message);
+      }
+      list.appendChild(card);
+    });
+  }
+  loadApprovedCustomerReviews();
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
